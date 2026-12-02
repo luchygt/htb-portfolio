@@ -333,7 +333,30 @@ const PORTFOLIO = {
       "description": "https://www.credly.com/badges/e99d4740-dce1-4058-a41d-7aee12ecac56/public_url"
     }
   ],
-  "machines": [],
+  "machines": [
+    {
+      "name": "NewMachine",
+      "os": "Linux",
+      "difficulty": "Easy",
+      "date": "2026-12-02",
+      "image": "",
+      "tags": [],
+      "writeup": "",
+      "user": true,
+      "root": true
+    },
+    {
+      "name": "Connected",
+      "os": "Linux",
+      "difficulty": "Easy",
+      "date": "",
+      "image": "assets/machines/снимок-экрана-2026-12-02-122201-mx5z8d1h.png",
+      "tags": [],
+      "writeup": "",
+      "user": false,
+      "root": false
+    }
+  ],
   "challenges": [
     {
       "name": "Execute",
