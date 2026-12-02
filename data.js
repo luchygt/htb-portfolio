@@ -335,15 +335,112 @@ const PORTFOLIO = {
   ],
   "machines": [
     {
-      "name": "NewMachine",
+      "name": "Layover",
       "os": "Linux",
-      "difficulty": "Easy",
-      "date": "2026-12-02",
-      "image": "",
+      "difficulty": "Medium",
+      "date": "",
+      "image": "assets/machines/снимок-экрана-2026-12-02-123930-mx5zunf8.png",
       "tags": [],
+      "link": "https://labs.hackthebox.com/achievement/machine/2238268/984",
       "writeup": "",
       "user": true,
       "root": true
+    },
+    {
+      "name": "Bedside",
+      "os": "Linux",
+      "difficulty": "Medium",
+      "date": "",
+      "image": "assets/machines/снимок-экрана-2026-12-02-123743-mx5zsdmz.png",
+      "tags": [],
+      "link": "https://labs.hackthebox.com/achievement/machine/2238268/927",
+      "writeup": "",
+      "user": true,
+      "root": true
+    },
+    {
+      "name": "Unclaimed",
+      "os": "Windows",
+      "difficulty": "Medium",
+      "date": "",
+      "image": "assets/machines/снимок-экрана-2026-12-02-123703-mx5zribp.png",
+      "tags": [],
+      "link": "https://labs.hackthebox.com/achievement/machine/2238268/1012",
+      "writeup": "",
+      "user": true,
+      "root": true
+    },
+    {
+      "name": "DutyBound",
+      "os": "Linux",
+      "difficulty": "Medium",
+      "date": "",
+      "image": "assets/machines/снимок-экрана-2026-12-02-123617-mx5zqjda.png",
+      "tags": [],
+      "link": "https://labs.hackthebox.com/achievement/machine/2238268/999",
+      "writeup": "",
+      "user": true,
+      "root": true
+    },
+    {
+      "name": "Managment",
+      "os": "Linux",
+      "difficulty": "Easy",
+      "date": "",
+      "image": "assets/machines/снимок-экрана-2026-12-02-123527-mx5zph1m.png",
+      "tags": [],
+      "link": "https://labs.hackthebox.com/achievement/machine/2238268/981",
+      "writeup": "",
+      "user": true,
+      "root": true
+    },
+    {
+      "name": "Paperwork",
+      "os": "Linux",
+      "difficulty": "Easy",
+      "date": "",
+      "image": "assets/machines/снимок-экрана-2026-12-02-123452-mx5zoqbw.png",
+      "tags": [],
+      "link": "https://labs.hackthebox.com/achievement/machine/2238268/921",
+      "writeup": "",
+      "user": true,
+      "root": true
+    },
+    {
+      "name": "Touch",
+      "os": "Windows",
+      "difficulty": "Easy",
+      "date": "",
+      "image": "assets/machines/снимок-экрана-2026-12-02-123414-mx5znwui.png",
+      "tags": [],
+      "link": "https://labs.hackthebox.com/achievement/machine/2238268/987",
+      "writeup": "",
+      "user": true,
+      "root": true
+    },
+    {
+      "name": "Enigma",
+      "os": "Linux",
+      "difficulty": "Easy",
+      "date": "",
+      "image": "assets/machines/снимок-экрана-2026-12-02-123317-mx5zmpbe.png",
+      "tags": [],
+      "link": "https://labs.hackthebox.com/achievement/machine/2238268/915",
+      "writeup": "",
+      "user": true,
+      "root": true
+    },
+    {
+      "name": "Cohort",
+      "os": "Linux",
+      "difficulty": "Easy",
+      "date": "",
+      "image": "assets/machines/снимок-экрана-2026-12-02-123233-mx5zlslj.png",
+      "tags": [],
+      "writeup": "",
+      "user": true,
+      "root": true,
+      "link": "https://labs.hackthebox.com/achievement/machine/2238268/933"
     },
     {
       "name": "Connected",
@@ -353,8 +450,9 @@ const PORTFOLIO = {
       "image": "assets/machines/снимок-экрана-2026-12-02-122201-mx5z8d1h.png",
       "tags": [],
       "writeup": "",
-      "user": false,
-      "root": false
+      "user": true,
+      "root": true,
+      "link": "https://labs.hackthebox.com/achievement/machine/2238268/906"
     }
   ],
   "challenges": [
