@@ -52,7 +52,7 @@
     },
     machines: {
       label: "Машини", icon: "🖥️", titleKey: "name",
-      blank: () => ({ name: "NewMachine", os: "Linux", difficulty: "Easy", date: today(), image: "", tags: [], writeup: "", user: true, root: true }),
+      blank: () => ({ name: "NewMachine", os: "Linux", difficulty: "Easy", date: today(), image: "", tags: [], link: "", writeup: "", user: true, root: true }),
       fields: [
         { k: "name", l: "Назва" },
         { k: "date", l: "Дата проходження", t: "date" },
@@ -60,6 +60,7 @@
         { k: "difficulty", l: "Складність", t: "select", opts: DIFFS },
         { k: "image", l: "Аватар машини", t: "upload", dir: "assets/machines", accept: "image/*", full: true },
         { k: "tags", l: "Теги (через кому)", t: "tags", full: true },
+        { k: "link", l: "Посилання на виконану машину (Achievement)", t: "url", full: true },
         { k: "writeup", l: "Посилання на райтап (тільки retired)", t: "url", full: true },
         { k: "user", l: "User flag", t: "check" },
         { k: "root", l: "Root flag", t: "check" },
@@ -462,8 +463,12 @@
 
   $("save-btn").addEventListener("click", () => withBusy($("save-btn"), "Збереження…", async (label) => {
     try {
-      const files = [{ path: "data.js", content: textB64(serialize(data)) }, ...(await pendingFiles())];
-      await commitFiles(files, "Оновлення портфоліо через адмін-панель", (i, n) => label(`Збереження ${i}/${n}…`));
+      // На локальному сервері «Зберегти» також публікує код сайту (щоб нові функції не губились)
+      const files = isLocal
+        ? await siteFiles()
+        : [{ path: "data.js", content: textB64(serialize(data)) }, ...(await pendingFiles())];
+      await commitFiles(files, isLocal ? "Публікація сайту портфоліо" : "Оновлення портфоліо через адмін-панель",
+        (i, n) => label(`Збереження ${i}/${n}…`));
       pending.clear();
       setDirty(false);
       const url = siteUrl();
@@ -487,20 +492,26 @@
     }
   }
 
+  // Усі файли сайту з локального сервера + поточні дані з редактора + нові завантаження
+  async function siteFiles() {
+    const paths = [...SITE_FILES];
+    await listAssets("assets", paths);
+    const files = [{ path: ".nojekyll", content: "" }];
+    for (const p of paths) {
+      if (p === "data.js") { files.push({ path: p, content: textB64(serialize(data)) }); continue; }
+      const r = await fetch(encodeURI(p) + "?t=" + Date.now(), { cache: "no-store" });
+      if (!r.ok) continue;
+      files.push({ path: p, content: await blobB64(await r.blob()) });
+    }
+    files.push(...(await pendingFiles()));
+    return files;
+  }
+
   $("deploy-btn").addEventListener("click", () => {
     if (!confirm(`Завантажити всі файли сайту з цього комп'ютера в ${cfg.owner}/${cfg.repo}? Файли з такими ж назвами в репозиторії буде перезаписано.`)) return;
     withBusy($("deploy-btn"), "Публікація…", async (label) => {
       try {
-        const paths = [...SITE_FILES];
-        await listAssets("assets", paths);
-        const files = [{ path: ".nojekyll", content: "" }];
-        for (const p of paths) {
-          if (p === "data.js") { files.push({ path: p, content: textB64(serialize(data)) }); continue; }
-          const r = await fetch(encodeURI(p) + "?t=" + Date.now(), { cache: "no-store" });
-          if (!r.ok) continue;
-          files.push({ path: p, content: await blobB64(await r.blob()) });
-        }
-        files.push(...(await pendingFiles()));
+        const files = await siteFiles();
         await commitFiles(files, "Публікація сайту портфоліо", (i, n) => label(`Публікація ${i}/${n}…`));
         pending.clear();
         setDirty(false);

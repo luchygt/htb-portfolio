@@ -146,7 +146,9 @@
         <div class="m-head">
           <div class="m-avatar">${m.image ? `<img src="${esc(m.image)}" alt="" loading="lazy">` : OS_ICON[String(m.os).toLowerCase()] || "💻"}</div>
           <div>
-            <h3>${esc(m.name)}</h3>
+            <h3>${m.link
+              ? `<a class="ch-link" href="${esc(m.link)}" target="_blank" rel="noopener" title="Achievement">${esc(m.name)} <span class="ext">↗</span></a>`
+              : esc(m.name)}</h3>
             <div class="m-sub"><span>${esc(m.os || "")}</span><span class="diff ${diffClass(m.difficulty)}">${esc(m.difficulty || "")}</span></div>
           </div>
         </div>
@@ -155,7 +157,7 @@
           <span class="flag ${m.user ? "got" : ""}">${m.user ? "✔" : "✗"} user</span>
           <span class="flag ${m.root ? "got" : ""}">${m.root ? "✔" : "✗"} root</span>
         </div>
-        <div class="m-foot"><span>${fmtDate(m.date)}</span>${m.writeup ? link(m.writeup, "Райтап →", "") : ""}</div>
+        <div class="m-foot"><span>${fmtDate(m.date)}</span><span class="ch-links">${link(m.link, "🏆 Achievement ↗", "")}${m.link && m.writeup ? " · " : ""}${m.writeup ? link(m.writeup, "Райтап →", "") : ""}</span></div>
       </article>`).join("") : `<p class="empty">// нічого не знайдено</p>`;
   }
   renderMachines();
