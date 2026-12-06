@@ -7,7 +7,7 @@ const PORTFOLIO = {
   "profile": {
     "name": "Лавро Максим",
     "nickname": "lavromm280607",
-    "title": "Курсант групи ННІ 4 - 24 -202Кб",
+    "title": "Курсант групи ННІ 4 - 24 - 302Кб",
     "avatar": "",
     "about": "",
     "htbProfile": "https://profile.hackthebox.com/profile/01a0b511-f220-73cb-9dd6-2e1fc39bf421?utm_medium=copy_url",
