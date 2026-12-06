@@ -95,15 +95,19 @@
     </article>`).join("") : `<p class="empty">// поки порожньо</p>`;
 
   // ---------- badges ----------
-  $("badges-grid").innerHTML = badges.length ? badges.map((b) => `
-    <div class="card badge-card reveal" title="${esc(b.description || "")}">
+  $("badges-grid").innerHTML = badges.length ? badges.map((b) => {
+    const tag = b.link ? "a" : "div";
+    const attrs = b.link ? ` href="${esc(b.link)}" target="_blank" rel="noopener"` : "";
+    return `
+    <${tag} class="card badge-card reveal${b.link ? " linked" : ""}"${attrs} title="${esc(b.description || "")}">
       ${b.image
         ? `<div class="badge-img"><img src="${esc(b.image)}" alt="${esc(b.name)}" loading="lazy"></div>`
         : `<div class="badge-img ph">🏅</div>`}
-      <h4>${esc(b.name)}</h4>
+      <h4>${esc(b.name)}${b.link ? ` <span class="ext">↗</span>` : ""}</h4>
       ${b.description ? `<div class="desc">${esc(b.description)}</div>` : ""}
       <div class="date">${fmtDate(b.date)}</div>
-    </div>`).join("") : `<p class="empty">// поки порожньо</p>`;
+    </${tag}>`;
+  }).join("") : `<p class="empty">// поки порожньо</p>`;
 
   // ---------- filters ----------
   function chips(container, onChange) {

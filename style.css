@@ -179,6 +179,9 @@ h2 .accent {
 }
 .badge-card h4 { font-size: .92rem; font-weight: 600; }
 .badge-card .desc { font-size: .78rem; color: var(--muted); }
+a.badge-card { display: block; color: var(--text); }
+a.badge-card:hover { color: var(--text); border-color: #a9d1b3; }
+.badge-card .ext { color: var(--accent); font-size: .8em; }
 .badge-card .date { font-size: .74rem; color: var(--muted); margin-top: 4px; }
 
 /* machine */

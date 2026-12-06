@@ -42,11 +42,12 @@
     },
     badges: {
       label: "Бейджі", icon: "🏅", titleKey: "name",
-      blank: () => ({ name: "Новий бейдж", image: "", date: today(), description: "" }),
+      blank: () => ({ name: "Новий бейдж", image: "", date: today(), link: "", description: "" }),
       fields: [
         { k: "name", l: "Назва" },
         { k: "date", l: "Дата", t: "date" },
         { k: "image", l: "Зображення", t: "upload", dir: "assets/badges", accept: "image/*", full: true },
+        { k: "link", l: "Посилання на бейдж", t: "url", full: true },
         { k: "description", l: "Опис", full: true },
       ],
     },
