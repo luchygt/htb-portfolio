@@ -53,13 +53,6 @@
   $("footer-text").innerHTML =
     `© ${new Date().getFullYear()} ${esc(P.name || "")} · Hack The Box portfolio`;
 
-  // typing effect
-  const typedText = `whoami --htb ${P.nickname || ""}`.trim();
-  let ti = 0;
-  (function type() {
-    if (ti <= typedText.length) { $("typed").textContent = typedText.slice(0, ti++); setTimeout(type, 70); }
-  })();
-
   // ---------- stats ----------
   function diffBar(list) {
     const total = list.length || 1;
